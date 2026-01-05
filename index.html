@@ -7,9 +7,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #3e2723; /* Mély fa barna */
-            --accent: #c5a059;  /* Aranybarna/antik */
-            --light: #faf9f6;   /* Csontfehér */
+            --primary: #3e2723;
+            --accent: #c5a059;
+            --light: #faf9f6;
             --text: #212121;
         }
         
@@ -30,13 +30,11 @@
             padding: 8px 16px; cursor: pointer; border-radius: 2px; font-weight: bold;
         }
 
-        /* Hős szekció látványos háttérrel */
         .hero { 
             height: 80vh;
             background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
                         url('https://images.unsplash.com/photo-1581428982868-e410dd047a90?q=80&w=2070');
-            background-size: cover;
-            background-position: center;
+            background-size: cover; background-position: center;
             display: flex; flex-direction: column; justify-content: center; align-items: center;
             color: white; text-align: center; padding: 0 20px;
         }
@@ -70,7 +68,7 @@
 <header>
     <div class="logo"><strong>Kovács József</strong></div>
     <nav>
-        <a href="index.html">Kezdőlap</a>
+        <a href="index.html" id="m-home">Kezdőlap</a>
         <a href="galeria.html" id="m-gal">Galéria</a>
     </nav>
     <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">DE</button>
@@ -111,23 +109,73 @@
     <div class="section-title">
         <h2 id="c-title">Kapcsolat</h2>
     </div>
-    <p><strong>Cím / Adresse:</strong><br>9431 Fertőd, Munkás utca 29.</p>
+    <p><strong id="c-addr">Cím:</strong><br>9431 Fertőd, Munkás utca 29.</p>
     <a href="tel:+36204500971">+36 20 450 0971</a>
     <a href="mailto:josephrestaurator@gmail.com">josephrestaurator@gmail.com</a>
 </section>
 
 <footer>
-    <p>&copy; 2026 Kovács József - Bútorrestaurátor, Fertőd.</p>
+    <p id="footer-text">&copy; 2026 Kovács József - Bútorrestaurátor, Fertőd.</p>
 </footer>
 
 <script>
     let currentLang = 'hu';
     const texts = {
         hu: {
-            btn: "DE", mGal: "Galéria",
+            btn: "DE", mHome: "Kezdőlap", mGal: "Galéria",
             hTitle: "Múltat mentünk a jövőnek",
             hSub: "Kovács József asztalosmester. Fertődi műhelyemben több mint fél évszázada restaurálok antik bútorokat hagyományos kézműves technikákkal.",
             sTitle: "Szolgáltatások",
             s1t: "Kézi politúrozás", s1d: "Hagyományos sellak technika alkalmazása, amely visszaadja a nemes fák eredeti mélységét és selymes fényét.",
             s2t: "Szerkezeti restaurálás", s2d: "Asztalosmunkák: eredeti csapolások javítása, hiányzó díszek és faragások pótlása korhű anyagokból.",
-            s3t: "Fényezés és Konz
+            s3t: "Fényezés és Konzerválás", s3d: "Antik bútorok szakszerű tisztítása, viaszolása és állagmegóvása az értékőrzés jegyében.",
+            gTitle: "Tekintse meg elkészült munkáimat", gDesc: "Válogatás az elmúlt évek legszebb restaurálásaiból.", gBtn: "Galéria megnyitása",
+            cTitle: "Kapcsolat", cAddr: "Cím:", footer: "© 2026 Kovács József - Bútorrestaurátor, Fertőd."
+        },
+        de: {
+            btn: "HU", mHome: "Startseite", mGal: "Galerie",
+            hTitle: "Vergangenheit für die Zukunft bewahren",
+            hSub: "Tischlermeister József Kovács. In meiner Werkstatt in Fertőd restauriere ich seit über einem halben Jahrhundert antike Möbel mit traditionellen Handwerkstechniken.",
+            sTitle: "Leistungen",
+            s1t: "Handschellackpolitur", s1d: "Anwendung traditioneller Schellacktechniken, die die ursprüngliche Tiefe und den seidigen Glanz edler Hölzer wiederherstellen.",
+            s2t: "Strukturelle Restaurierung", s2d: "Tischlerarbeiten: Reparatur von Originalverbindungen, Ersatz fehlender Ornamente und Schnitzereien aus zeitgenössischen Materialien.",
+            s3t: "Lackierung und Konservierung", s3d: "Fachgerechte Reinigung, Wachsen und Konservierung antiker Möbel im Sinne der Werterhaltung.",
+            gTitle: "Sehen Sie sich meine fertigen Arbeiten an", gDesc: "Eine Auswahl der schönsten Restaurierungen der letzten Jahre.", gBtn: "Galerie öffnen",
+            cTitle: "Kontakt", cAddr: "Adresse:", footer: "© 2026 József Kovács - Möbelrestaurator, Fertőd."
+        }
+    };
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'hu' ? 'de' : 'hu';
+        
+        // Gombok és menü
+        document.getElementById('langBtn').innerText = texts[currentLang].btn;
+        document.getElementById('m-home').innerText = texts[currentLang].mHome;
+        document.getElementById('m-gal').innerText = texts[currentLang].mGal;
+        
+        // Hős szekció
+        document.getElementById('h-title').innerText = texts[currentLang].hTitle;
+        document.getElementById('h-sub').innerText = texts[currentLang].hSub;
+        
+        // Szolgáltatások
+        document.getElementById('s-title').innerText = texts[currentLang].sTitle;
+        document.getElementById('s1-t').innerText = texts[currentLang].s1t;
+        document.getElementById('s1-d').innerText = texts[currentLang].s1d;
+        document.getElementById('s2-t').innerText = texts[currentLang].s2t;
+        document.getElementById('s2-d').innerText = texts[currentLang].s2d;
+        document.getElementById('s3-t').innerText = texts[currentLang].s3t;
+        document.getElementById('s3-d').innerText = texts[currentLang].s3d;
+        
+        // Galéria szekció
+        document.getElementById('g-title').innerText = texts[currentLang].gTitle;
+        document.getElementById('g-desc').innerText = texts[currentLang].gDesc;
+        document.getElementById('g-btn').innerText = texts[currentLang].gBtn;
+        
+        // Kapcsolat és lábléc
+        document.getElementById('c-title').innerText = texts[currentLang].cTitle;
+        document.getElementById('c-addr').innerText = texts[currentLang].cAddr;
+        document.getElementById('footer-text').innerText = texts[currentLang].footer;
+    }
+</script>
+</body>
+</html>
