@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kovács József - Bútorrestaurátor, Fertőd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3e2723; /* Mély fa barna */
+            --accent: #c5a059;  /* Aranybarna/antik */
+            --light: #faf9f6;   /* Csontfehér */
+            --text: #212121;
+        }
+        
+        body { font-family: 'Lora', serif; margin: 0; background-color: var(--light); color: var(--text); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        header { 
+            background: rgba(255, 255, 255, 0.95); padding: 1rem 5%; 
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+        }
+
+        nav a { text-decoration: none; color: var(--primary); margin: 0 15px; font-weight: 500; transition: 0.3s; }
+        nav a:hover { color: var(--accent); }
+
+        .lang-btn { 
+            background: var(--primary); color: white; border: none; 
+            padding: 8px 16px; cursor: pointer; border-radius: 2px; font-weight: bold;
+        }
+
+        /* Hős szekció látványos háttérrel */
+        .hero { 
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1581428982868-e410dd047a90?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 0 20px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.4rem; font-style: italic; max-width: 800px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+
+        .container { max-width: 1100px; margin: auto; padding: 60px 20px; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); position: relative; display: inline-block; }
+        .section-title h2::after { content: ''; width: 80px; height: 3px; background: var(--accent); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card { background: white; padding: 40px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; border: 1px solid #eee; }
+        .service-card h3 { color: var(--accent); margin-bottom: 15px; }
+
+        .cta-gallery { background: var(--primary); color: white; text-align: center; padding: 80px 20px; margin-top: 40px; }
+        .btn-gallery { 
+            display: inline-block; background: var(--accent); color: white; padding: 15px 40px; 
+            text-decoration: none; font-weight: bold; font-size: 1.1rem; border-radius: 2px; transition: 0.3s;
+        }
+        .btn-gallery:hover { background: #b08d57; transform: translateY(-3px); }
+
+        .contact-info { text-align: center; padding: 80px 20px; background: #fff; }
+        .contact-info a { color: var(--primary); text-decoration: none; font-size: 1.5rem; font-weight: bold; display: block; margin: 15px 0; }
+        
+        footer { padding: 30px; text-align: center; font-size: 0.9rem; background: #f1f1f1; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><strong>Kovács József</strong></div>
+    <nav>
+        <a href="index.html">Kezdőlap</a>
+        <a href="galeria.html" id="m-gal">Galéria</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">DE</button>
+</header>
+
+<section class="hero">
+    <h1 id="h-title">Múltat mentünk a jövőnek</h1>
+    <p id="h-sub">Kovács József asztalosmester. Fertődi műhelyemben több mint fél évszázada restaurálok antik bútorokat hagyományos kézműves technikákkal.</p>
+</section>
+
+<div class="container">
+    <div class="section-title">
+        <h2 id="s-title">Szolgáltatások</h2>
+    </div>
+    <div class="services">
+        <div class="service-card">
+            <h3 id="s1-t">Kézi politúrozás</h3>
+            <p id="s1-d">Hagyományos sellak technika alkalmazása, amely visszaadja a nemes fák eredeti mélységét és selymes fényét.</p>
+        </div>
+        <div class="service-card">
+            <h3 id="s2-t">Szerkezeti restaurálás</h3>
+            <p id="s2-d">Asztalosmunkák: eredeti csapolások javítása, hiányzó díszek és faragások pótlása korhű anyagokból.</p>
+        </div>
+        <div class="service-card">
+            <h3 id="s3-t">Fényezés és Konzerválás</h3>
+            <p id="s3-d">Antik bútorok szakszerű tisztítása, viaszolása és állagmegóvása az értékőrzés jegyében.</p>
+        </div>
+    </div>
+</div>
+
+<section class="cta-gallery">
+    <h2 id="g-title">Tekintse meg elkészült munkáimat</h2>
+    <p id="g-desc">Válogatás az elmúlt évek legszebb restaurálásaiból.</p><br>
+    <a href="galeria.html" class="btn-gallery" id="g-btn">Galéria megnyitása</a>
+</section>
+
+<section class="contact-info" id="kapcsolat">
+    <div class="section-title">
+        <h2 id="c-title">Kapcsolat</h2>
+    </div>
+    <p><strong>Cím / Adresse:</strong><br>9431 Fertőd, Munkás utca 29.</p>
+    <a href="tel:+36204500971">+36 20 450 0971</a>
+    <a href="mailto:josephrestaurator@gmail.com">josephrestaurator@gmail.com</a>
+</section>
+
+<footer>
+    <p>&copy; 2026 Kovács József - Bútorrestaurátor, Fertőd.</p>
+</footer>
+
+<script>
+    let currentLang = 'hu';
+    const texts = {
+        hu: {
+            btn: "DE", mGal: "Galéria",
+            hTitle: "Múltat mentünk a jövőnek",
+            hSub: "Kovács József asztalosmester. Fertődi műhelyemben több mint fél évszázada restaurálok antik bútorokat hagyományos kézműves technikákkal.",
+            sTitle: "Szolgáltatások",
+            s1t: "Kézi politúrozás", s1d: "Hagyományos sellak technika alkalmazása, amely visszaadja a nemes fák eredeti mélységét és selymes fényét.",
+            s2t: "Szerkezeti restaurálás", s2d: "Asztalosmunkák: eredeti csapolások javítása, hiányzó díszek és faragások pótlása korhű anyagokból.",
+            s3t: "Fényezés és Konz

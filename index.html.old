@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kovács József - Bútorrestaurátor, Fertőd</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3e2723; /* Mély fa barna */
+            --accent: #c5a059;  /* Aranybarna/antik szín */
+            --light: #faf9f6;   /* Csontfehér */
+            --text: #212121;
+        }
+        
+        body { font-family: 'Lora', serif; margin: 0; background-color: var(--light); color: var(--text); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        header { 
+            background: white; padding: 1rem 5%; 
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000;
+        }
+
+        .logo { font-size: 1.5rem; color: var(--primary); }
+        .lang-btn { 
+            background: var(--accent); color: white; border: none; 
+            padding: 10px 20px; cursor: pointer; border-radius: 2px; font-weight: bold;
+            transition: background 0.3s;
+        }
+        .lang-btn:hover { background: var(--primary); }
+
+        .hero { 
+            padding: 80px 5%; text-align: center;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; color: var(--primary); }
+        .hero p { font-size: 1.2rem; font-style: italic; max-width: 700px; margin: auto; }
+
+        .section-title { text-align: center; margin: 50px 0 30px; position: relative; }
+        .section-title::after { content: ''; width: 60px; height: 3px; background: var(--accent); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); }
+
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 0 5% 50px; }
+        .service-card { background: #fff; padding: 30px; border-radius: 4px; border-bottom: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        .gallery { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 25px; padding: 20px 5% 60px; 
+        }
+        .photo-card { background: white; border: 1px solid #ddd; padding: 10px; transition: transform 0.3s; }
+        .photo-card:hover { transform: translateY(-5px); }
+        .photo-card img { width: 100%; height: auto; display: block; }
+        .photo-card p { padding: 15px 5px 5px; text-align: center; font-size: 0.95rem; }
+
+        .contact-info { background: var(--primary); color: white; padding: 60px 5%; text-align: center; }
+        .contact-info a { color: var(--accent); text-decoration: none; font-size: 1.2rem; display: block; margin: 10px 0; }
+        
+        footer { padding: 20px; text-align: center; font-size: 0.8rem; background: #eee; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><strong>Kovács József</strong></div>
+    <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">Deutsch</button>
+</header>
+
+<section class="hero">
+    <h1 id="h-title">Bútorrestaurálás mesterfokon</h1>
+    <p id="h-sub">Kovács József bútorrestaurátor és asztalosmester. Több évtizedes tapasztalat, hagyományos technikák, értékmentés.</p>
+</section>
+
+<h2 class="section-title" id="s-title">Szolgáltatások</h2>
+<section class="services">
+    <div class="service-card">
+        <h3 id="s1-t">Kézi politúrozás</h3>
+        <p id="s1-d">Klasszikus sellak politúrozás, amely visszaadja az antik bútorok eredeti fényét és mélységét.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="s2-t">Asztalosmunkák</h3>
+        <p id="s2-d">Szerkezeti javítások, hiányzó elemek és díszfaragások pótlása korhű anyagokkal.</p>
+    </div>
+    <div class="service-card">
+        <h3 id="s3-t">Felületkezelés</h3>
+        <p id="s3-d">Antik bútorok tisztítása, viaszolása és állagmegóvó fényezése.</p>
+    </div>
+</section>
+
+<h2 class="section-title" id="g-title">Munkáim</h2>
+<div class="gallery">
+    <div class="photo-card">
+        <img src="1.jpg" alt="">
+        <p id="g1">Biedermeier bútor restaurálása</p>
+    </div>
+    <div class="photo-card">
+        <img src="2.jpg" alt="">
+        <p id="g2">Intarziás asztal felületkezelése</p>
+    </div>
+</div>
+
+<section class="contact-info">
+    <h2 id="c-title">Kapcsolat</h2>
+    <p><strong>Cím / Adresse:</strong><br>9431 Fertőd, Munkás utca 29.</p>
+    <a href="tel:+36204500971">+36 20 450 0971</a>
+    <a href="mailto:josephrestaurator@gmail.com">josephrestaurator@gmail.com</a>
+</section>
+
+<footer>
+    <p>&copy; 2026 Kovács József - Bútorrestaurátor, Fertőd. Minden jog fenntartva.</p>
+</footer>
+
+<script>
+    let currentLang = 'hu';
+    const texts = {
+        hu: {
+            btn: "Deutsch",
+            hTitle: "Bútorrestaurálás mesterfokon",
+            hSub: "Kovács József bútorrestaurátor és asztalosmester. Több évtizedes tapasztalat, hagyományos technikák, értékmentés.",
+            sTitle: "Szolgáltatások",
+            s1t: "Kézi politúrozás", s1d: "Klasszikus sellak politúrozás, amely visszaadja az antik bútorok eredeti fényét és mélységét.",
+            s2t: "Asztalosmunkák", s2d: "Szerkezeti javítások, hiányzó elemek és díszfaragások pótlása korhű anyagokkal.",
+            s3t: "Felületkezelés", s3d: "Antik bútorok tisztítása, viaszolása és állagmegóvó fényezése.",
+            gTitle: "Munkáim",
+            g1: "Biedermeier bútor restaurálása",
+            g2: "Intarziás asztal felületkezelése",
+            cTitle: "Kapcsolat"
+        },
+        de: {
+            btn: "Magyar",
+            hTitle: "Möbelrestaurierung auf höchstem Niveau",
+            hSub: "József Kovács – Restaurator und Tischlermeister. Jahrzehntelante Erfahrung, traditionelle Techniken und Werterhaltung.",
+            sTitle: "Leistungen",
+            s1t: "Handschellackpolitur", s1d: "Klassische Schellackpolitur, die den ursprünglichen Glanz und die Tiefe antiker Möbel wiederherstellt.",
+            s2t: "Tischlerarbeiten", s2d: "Strukturelle Reparaturen, Ergänzung fehlender Elemente und Schnitzereien mit zeitgenössischen Materialien.",
+            s3t: "Oberflächenbehandlung", s3d: "Reinigung, Wachsen und konservierende Lackierung von Antiquitäten.",
+            gTitle: "Meine Arbeiten",
+            g1: "Restaurierung von Biedermeier-Möbeln",
+            g2: "Oberflächenbehandlung eines Intarsientisches",
+            cTitle: "Kontakt"
+        }
+    };
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'hu' ? 'de' : 'hu';
+        document.getElementById('langBtn').innerText = texts[currentLang].btn;
+        document.getElementById('h-title').innerText = texts[currentLang].hTitle;
+        document.getElementById('h-sub').innerText = texts[currentLang].hSub;
+        document.getElementById('s-title').innerText = texts[currentLang].sTitle;
+        document.getElementById('s1-t').innerText = texts[currentLang].s1t;
+        document.getElementById('s1-d').innerText = texts[currentLang].s1d;
+        document.getElementById('s2-t').innerText = texts[currentLang].s2t;
+        document.getElementById('s2-d').innerText = texts[currentLang].s2d;
+        document.getElementById('s3-t').innerText = texts[currentLang].s3t;
+        document.getElementById('s3-d').innerText = texts[currentLang].s3d;
+        document.getElementById('g-title').innerText = texts[currentLang].gTitle;
+        document.getElementById('g1').innerText = texts[currentLang].g1;
+        document.getElementById('g2').innerText = texts[currentLang].g2;
+        document.getElementById('c-title').innerText = texts[currentLang].cTitle;
+    }
+</script>
+
+</body>
+</html>
